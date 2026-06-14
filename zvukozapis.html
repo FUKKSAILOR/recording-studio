@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave Studio | Студия звукозаписи</title>
+    <style>
+        /* --- БАЗОВЫЕ СТИЛИ --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #121212; color: #f0f0f0; line-height: 1.6; }
+        
+        /* --- ШАПКА И НАВИГАЦИЯ --- */
+        header { background-color: #000; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e91e63; position: sticky; top: 0; z-index: 100;}
+        .logo { font-size: 24px; font-weight: bold; color: #e91e63; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;}
+        nav { display: flex; gap: 20px; flex-wrap: wrap; }
+        nav a { color: #fff; text-decoration: none; text-transform: uppercase; font-size: 13px; transition: 0.3s; }
+        nav a:hover { color: #e91e63; }
+        
+        /* --- ОБЩИЕ СТИЛИ СЕКЦИЙ --- */
+        section { padding: 80px 50px; min-height: auto; }
+        section:nth-child(even) { background-color: #1a1a1a; } /* Чередование фона */
+        h2 { font-size: 2.5rem; margin-bottom: 40px; color: #e91e63; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
+        
+        /* --- ТИТУЛЬНЫЙ ЭКРАН (HERO) --- */
+        .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; text-align: center; padding: 0 20px;}
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; color: #fff;}
+        .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px;}
+        .btn { display: inline-block; padding: 15px 35px; background-color: #e91e63; color: white; text-decoration: none; font-weight: bold; border-radius: 5px; transition: 0.3s; cursor: pointer; border: none; font-size: 16px; text-transform: uppercase;}
+        .btn:hover { background-color: #c2185b; transform: scale(1.05); box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);}
+
+        /* --- 1. О СТУДИИ --- */
+        .about-content { display: flex; gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto;}
+        .about-text { flex: 1; font-size: 1.1rem; }
+        .about-text p { margin-bottom: 15px; }
+        .about-image { flex: 1; border-radius: 10px; overflow: hidden; border: 2px solid #333; }
+        .about-image img { width: 100%; height: auto; display: block; }
+
+        /* --- 2. УСЛУГИ --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;}
+        .service-card { background-color: #1e1e1e; padding: 40px 30px; border-radius: 10px; text-align: center; border: 1px solid #333; transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-10px); border-color: #e91e63; box-shadow: 0 10px 20px rgba(233, 30, 99, 0.2); }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #fff; }
+        .price { font-size: 1.3rem; color: #e91e63; font-weight: bold; margin-top: 15px; }
+
+        /* --- 3. ПОРТФОЛИО --- */
+        .portfolio-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;}
+        .track { background: #222; padding: 15px 25px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333;}
+        .track-info { display: flex; flex-direction: column; }
+        .track-name { font-weight: bold; font-size: 1.1rem; }
+        .track-genre { color: #888; font-size: 0.9rem; }
+        .play-btn { background: #e91e63; color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center;}
+        .play-btn:hover { background: #fff; color: #e91e63; }
+
+        /* --- 4. ОБОРУДОВАНИЕ --- */
+        .equipment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;}
+        .equipment-card { background-color: #1e1e1e; padding: 20px; border-radius: 10px; text-align: center; border: 1px solid #333; transition: 0.3s; }
+        .equipment-card:hover { border-color: #e91e63; }
+        .equipment-img-wrapper { height: 150px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; }
+        .equipment-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .equipment-card h3 { color: #fff; font-size: 1.2rem; margin-bottom: 10px;}
+
+        /* --- 5. НАША КОМАНДА --- */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1000px; margin: 0 auto;}
+        .team-member { text-align: center; }
+        .team-photo { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 20px; overflow: hidden; border: 3px solid #e91e63;}
+        .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .team-member h3 { font-size: 1.3rem; margin-bottom: 5px; }
+        .team-role { color: #e91e63; font-weight: bold; margin-bottom: 15px; }
+
+        /* --- 6. ОТЗЫВЫ --- */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;}
+        .review { background: #222; padding: 30px; border-radius: 10px; position: relative; font-style: italic;}
+        .review::before { content: "“"; font-size: 60px; color: #e91e63; position: absolute; top: -10px; left: 20px; opacity: 0.3; }
+        .review-author { margin-top: 20px; font-weight: bold; font-style: normal; color: #e91e63; text-align: right;}
+
+        /* --- 7. FAQ (АККОРДЕОН) --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        details { background: #222; margin-bottom: 10px; border-radius: 5px; overflow: hidden; border: 1px solid #333;}
+        summary { padding: 20px; font-weight: bold; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; transition: 0.3s;}
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; color: #e91e63; font-size: 24px; font-weight: normal;}
+        details[open] summary::after { content: '−'; }
+        details[open] summary { background: #2a2a2a; border-bottom: 1px solid #444; color: #e91e63;}
+        details p { padding: 20px; color: #ccc; }
+
+        /* --- ПОДВАЛ И МОДАЛКА --- */
+        footer { background-color: #000; padding: 50px 50px; text-align: center; border-top: 2px solid #e91e63; }
+        .footer-content { max-width: 600px; margin: 0 auto; margin-bottom: 20px;}
+        .footer-content p { margin-bottom: 10px; font-size: 1.1rem;}
+
+        /* Модальное окно */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease;}
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: #1a1a1a; padding: 40px; border-radius: 10px; width: 90%; max-width: 400px; position: relative; border: 1px solid #e91e63; transform: scale(0.8); transition: transform 0.3s ease;}
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .close-btn { position: absolute; top: 10px; right: 20px; font-size: 30px; color: #fff; cursor: pointer; transition: 0.3s;}
+        .close-btn:hover { color: #e91e63; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group select { width: 100%; padding: 15px; border: 1px solid #444; background: #121212; color: #fff; border-radius: 5px; outline: none;}
+        .form-group input:focus, .form-group select:focus { border-color: #e91e63; }
+        .submit-btn { width: 100%; padding: 15px; background: #e91e63; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 16px; text-transform: uppercase;}
+        
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .about-content { flex-direction: column; }
+            header { flex-direction: column; gap: 15px; text-align: center;}
+            nav { justify-content: center; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="window.scrollTo(0,0)">SoundWave</div>
+    <nav>
+        <a href="#about">О студии</a>
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#equipment">Оборудование</a>
+        <a href="#team">Команда</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
+
+<!-- ТИТУЛЬНИК -->
+<section id="home" class="hero">
+    <h1>Твой звук на новом уровне</h1>
+    <p>Создаем хиты вместе с тобой. Топовое аналоговое и цифровое оборудование, идеальная акустика и опытные звукорежиссеры.</p>
+    <button class="btn" id="openModalBtn">Забронировать студию</button>
+</section>
+
+<!-- РАЗДЕЛ 1: О СТУДИИ -->
+<section id="about">
+    <h2>О студии</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p><strong>SoundWave Studio</strong> — это современное пространство для творчества, основанное музыкантами для музыкантов.</p>
+            <p>Наша контрольная комната и тон-зал спроектированы ведущими акустиками, чтобы обеспечить максимально ровную частотную характеристику. Мы не просто нажимаем на кнопку "запись", мы помогаем раскрыть ваш потенциал и доводим каждый трек до коммерческого звучания.</p>
+            <p>С нами работают как начинающие инди-артисты, так и лейблы первого эшелона.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Интерьер студии">
+        </div>
+    </div>
+</section>
+
+<!-- РАЗДЕЛ 2: УСЛУГИ -->
+<section id="services">
+    <h2>Услуги и Цены</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <h3>Запись звука</h3>
+            <p>Запись вокала, дикторского голоса, живых инструментов. Помощь продюсера во время сессии.</p>
+            <div class="price">1 500 ₽ / час</div>
+        </div>
+        <div class="service-card">
+            <h3>Сведение</h3>
+            <p>Склейка дорожек, эквализация, сатурация, пространственная обработка. Плотный и прозрачный микс.</p>
+            <div class="price">от 5 000 ₽ / трек</div>
+        </div>
+        <div class="service-card">
+            <h3>Мастеринг</h3>
+            <p>Финальная полировка трека для радио, Apple Music и Spotify. Достижение нужной громкости (LUFS).</p>
+            <div class="price">2 000 ₽ / трек</div>
+        </div>
+        <div class="service-card">
+            <h3>Аранжировка (Beatmaking)</h3>
+            <p>Написание авторского минуса в любом жанре под ваш референс. Полная передача авторских прав.</p>
+            <div class="price">от 10 000 ₽</div>
+        </div>
+    </div>
+</section>
+
+<!-- РАЗДЕЛ 3: ПОРТФОЛИО -->
+<section id="portfolio">
+    <h2>Наши работы</h2>
+    <div class="portfolio-list">
+        <div class="track">
+            <div class="track-info">
+                <span class="track-name">Midnight Neon - "City Lights"</span>
+                <span class="track-genre">Синти-поп • Запись и Сведение</span>
+            </div>
+            <button class="play-btn" onclick="togglePlay(this)">▶</button>
+        </div>
+        <div class="track">
+            <div class="track-info">
+                <span class="track-name">MC Hammer - "Street Rules"</span>
+                <span class="track-genre">Хип-хоп • Бит, Запись, Сведение</span>
+            </div>
+            <button class="play-btn" onclick="togglePlay(this)">▶</button>
+        </div>
+        <div class="track">
+            <div class="track-info">
+                <span class="track-name">Анна Смит - "Океан"</span>
+                <span class="track-genre">Акустика • Запись гитары и вокала</span>
+            </div>
+            <button class="play-btn" onclick="togglePlay(this)">▶</button>
+        </div>
+    </div>
+</section>
+
+<!-- РАЗДЕЛ 4: ОБОРУДОВАНИЕ -->
+<section id="equipment">
+    <h2>Оборудование</h2>
+    <div class="equipment-grid">
+        <div class="equipment-card">
+            <div class="equipment-img-wrapper"><img src="https://images.unsplash.com/photo-1518174488344-934c9c223c6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mic"></div>
+            <h3>Neumann U87 Ai</h3>
+            <p>Классический конденсаторный микрофон.</p>
+        </div>
+        <div class="equipment-card">
+            <div class="equipment-img-wrapper"><img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Monitors"></div>
+            <h3>Adam A7X</h3>
+            <p>Детальные студийные мониторы ближнего поля.</p>
+        </div>
+        <div class="equipment-card">
+            <div class="equipment-img-wrapper"><img src="https://images.unsplash.com/photo-1621601639910-c081822c92e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Preamp"></div>
+            <h3>Universal Audio Apollo</h3>
+            <p>Премиальный аудиоинтерфейс с DSP.</p>
+        </div>
+        <div class="equipment-card">
+            <div class="equipment-img-wrapper"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Synth"></div>
+            <h3>Moog Sub 37</h3>
+            <p>Аналоговый синтезатор для жирного баса.</p>
+        </div>
+    </div>
+</section>
+
+<!-- РАЗДЕЛ 5: НАША КОМАНДА -->
+<section id="team">
+    <h2>Наша команда</h2>
+    <div class="team-grid">
+        <div class="team-member">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Алексей"></div>
+            <h3>Алексей Смирнов</h3>
+            <div class="team-role">Главный звукорежиссер</div>
+            <p>Опыт 10 лет. Работал с топ-чартами.</p>
+        </div>
+        <div class="team-member">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Мария"></div>
+            <h3>Мария Котова</h3>
+            <div class="team-role">Саунд-продюсер / Аранжировщик</div>
+            <p>Пишет биты, которые качают.</p>
+        </div>
+        <div class="team-member">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Денис"></div>
+            <h3>Денис Иванов</h3>
+            <div class="team-role">Мастеринг-инженер</div>
+            <p>Заставит ваш трек звучать громко и чисто.</p>
+        </div>
+    </div>
+</section>
+
+<!-- РАЗДЕЛ 6: ОТЗЫВЫ -->
+<section id="reviews">
+    <h2>Отзывы клиентов</h2>
+    <div class="testimonials-grid">
+        <div class="review">
+            <p>Лучшая студия в городе! Записывали EP-альбом, качество сведения просто бомба. Ребята понимают с полуслова, какую атмосферу нужно создать в треке.</p>
+            <div class="review-author">— Рок-группа "Метеор"</div>
+        </div>
+        <div class="review">
+            <p>Очень уютная атмосфера и топовые микрофоны. Записывала озвучку для аудиокниги, голос звучит бархатно и без лишних шумов. Обязательно вернусь!</p>
+            <div class="review-author">— Елена, диктор</div>
+        </div>
+    </div>
+</section>
+
+<!-- РАЗДЕЛ 7: FAQ (ЧАСТЫЕ ВОПРОСЫ) -->
+<section id="faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq-container">
+        <details>
+            <summary>Можно ли прийти на запись со своим звукорежиссером?</summary>
+            <p>Да, вы можете арендовать студию (тон-зал + контрольная комната) и работать со своим специалистом. В этом случае действует тариф "Аренда студии" (от 1000 руб/час).</p>
+        </details>
+        <details>
+            <summary>В каком формате вы отдаете готовые треки?</summary>
+            <p>После сведения и мастеринга мы высылаем аудио в форматах WAV (24 bit/44.1 kHz для платформ) и MP3 (320 kbps). По запросу можем скинуть стемы (отдельные дорожки).</p>
+        </details>
+        <details>
+            <summary>Нужно ли вносить предоплату?</summary>
+            <p>Бронь времени осуществляется по предоплате 50%. В случае отмены менее чем за 24 часа, предоплата не возвращается.</p>
+        </details>
+    </div>
+</section>
+
+<!-- ПОДВАЛ (КОНТАКТЫ) -->
+<footer id="contacts">
+    <h2>Контакты</h2>
+    <div class="footer-content">
+        <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+        <p><strong>WhatsApp / Telegram:</strong> @soundwave_admin</p>
+        <p><strong>Email:</strong> booking@soundwave-studio.ru</p>
+        <p><strong>Адрес:</strong> г. Москва, ул. Музыкальная, д. 10 (Вход со двора, 2 этаж)</p>
+    </div>
+    <p style="color: #666; font-size: 0.9rem;">&copy; <span id="currentYear"></span> SoundWave Studio. Создано для ознакомительной практики.</p>
+</footer>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModalBtn">&times;</span>
+        <h3 style="color:#e91e63; text-align:center; margin-bottom: 20px;">Бронирование</h3>
+        <form id="bookingForm">
+            <div class="form-group"><input type="text" placeholder="Ваше имя" required></div>
+            <div class="form-group"><input type="tel" placeholder="Ваш телефон" required></div>
+            <div class="form-group">
+                <select required>
+                    <option value="" disabled selected>Что вас интересует?</option>
+                    <option>Запись (вокал/инструменты)</option>
+                    <option>Сведение / Мастеринг</option>
+                    <option>Аранжировка (Бит)</option>
+                    <option>Аренда студии</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Текущий год в подвале
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Модальное окно
+    const modal = document.getElementById('bookingModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    openBtn.addEventListener('click', () => modal.classList.add('active'));
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Заявка отправлена! Мы перезвоним вам для подтверждения времени.');
+        e.target.reset();
+        modal.classList.remove('active');
+    });
+
+    // Интерактив для раздела Портфолио (Имитация плеераы)
+    function togglePlay(btn) {
+        if(btn.innerText === '▶') {
+            // "Ставим на паузу" другие кнопки
+            document.querySelectorAll('.play-btn').forEach(b => { b.innerText = '▶'; b.style.background = '#e91e63'; b.style.color = '#fff';});
+            btn.innerText = '⏸';
+            btn.style.background = '#fff';
+            btn.style.color = '#e91e63';
+        } else {
+            btn.innerText = '▶';
+            btn.style.background = '#e91e63';
+            btn.style.color = '#fff';
+        }
+    }
+</script>
+
+</body>
+</html>
